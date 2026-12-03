@@ -17,7 +17,11 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
   reporter: [['html', { open: 'never' }], ['list']],
+  // The public Toolshop instance is shared and sometimes slow: 10 s for web-first assertions.
+  expect: { timeout: 10_000 },
   use: {
+    // Toolshop exposes data-test attributes → getByTestId('search-query')
+    testIdAttribute: 'data-test',
     baseURL: process.env.BASE_URL ?? 'https://practicesoftwaretesting.com',
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
