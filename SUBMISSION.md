@@ -5,7 +5,7 @@
 | Student | Mauricio Loza |
 | Date | 2026-12-03 |
 | Branch | `exam/loza-mauricio` |
-| Pull Request | `<URL of the PR to anaelince/toolshop-exam-base>` |
+| Pull Request | https://github.com/anaelince/toolshop-exam-base/pull/2 |
 | AI tool(s) used | Kiro |
 | Guide prompt used | none |
 
