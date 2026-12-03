@@ -170,58 +170,58 @@ HTML report: screenshot in `evidence/report.png` — [x] included
 **T1. Auto-waiting.** Which checks (*actionability checks*) does Playwright run before executing
 a `click()`? Why does that make `waitForTimeout()` unnecessary?
 
-> Answer:
+> Answer: antes del clic, Playwright verifica que el elemento esté en el DOM, visible estable habilitado y que reciba eventos,  reintenta hasta el timeout y no hace falta esperar un tiempo fijo.
 
 **T2. Web-first assertions.** What is the difference between
 `expect(await locator.textContent()).toBe('1')` and `await expect(locator).toHaveText('1')`?
 Which one reduces flakiness, and why?
 
-> Answer:
+> Answer: textContent() lee el valor una vez si reintentar, toHaveText reintenta hasta que el texto coincide, y eso reduce el flakiness.
 
 **T3. Locators.** Rank from most to least recommended and justify:
 `locator('.card').first()` · `getByRole('button', { name: 'Add to cart' })` ·
 `getByTestId('add-to-cart')` · `locator('//div[3]/button')`.
 When is it acceptable to use CSS or XPath?
 
-> Answer:
+> Answer: el orden es testId (contrato), luego el role (accesible), después .card.first() (depende de la posición) y al final el XPath posicional. CSS o XPath solo cuando no hay testId, role ni texto y con un comentario que lo justifique.
 
 **T4. Strict mode.** What is a *strict mode violation* in Playwright? Explain why it happens when
 running the initial script and how you fixed it.
 
-> Answer:
+> Answer: pasa cuando un locator encuentra más de un elemento, rn el script button.btn-secondary encontraba filters y search y lo arreglé con getByTestId('search-submit').
 
 **T5. Network vs. UI synchronization.** When would you use `page.waitForResponse()` and when a
 UI assertion (`toBeVisible`, `toHaveURL`, `toHaveCount`)? Give an example in Toolshop.
 
-> Answer:
+> Answer: waitForResponse cuando no hay un cambio visible o se neceista datos de la API, una aserción de UI cuando la pantalla muestra el resultado, por ejemplo el badge en 2 o el mensaje payment was successful
 
 **T6. Page Object Model.** What should a Page Object contain and what should it not contain (for
 example, assertions)? What concrete benefit does it give if the cart UI changes?
 
-> Answer:
+> Answer: un Page Object tiene locators y acciones sin aserciones. Si cambia la UI del carrito, se corrige en CheckoutPage y no en cada test.
 
 **T7. Fixtures.** What advantage do Playwright *fixtures* have over `beforeEach`/`afterEach`?
 Describe a fixture with *setup* and *teardown* that would be useful for these tests (for example,
 for the cart).
 
-> Answer:
+> Answer: los fixtures se crean solo cuando un test los usa y se reutilizan y se combinan, y manejan setup y teardown alrededor de use() por ejemplo customer registra un usuario, un fixture de carrito podría crearlo por API y vaciarlo al terminar.
 
 **T8. Independence and test data.** Everyone uses the same `customer@…` account and tests run in
 parallel (`fullyParallel: true`). What risk does this create for the cart and the checkout? Why
 should the expected price and the credentials not be *hardcoded* in the test, and where would you
 get the expected price from deterministically?
 
-> Answer:
+> Answer: con una cuenta compartida, los carritos y pedidos de distintos tests se mezclan y la cuenta se bloquea. El precio esperado se saca de la página del producto o de GET /products/{id} y no se escribe fijo.
 
 **T9. API for setup.** How would you use the Toolshop API (Swagger) to make TC02 faster and more
 stable? Which part of the flow must still be validated through the UI?
 
-> Answer:
+> Answer: crear el usuario y llenar el carrito por API, y validar por UI el checkout el pago y la confirmación.
 
 **T10. Responsible AI usage.** Name two risks of accepting AI-generated automation code without
 review, and how you detected or mitigated them in this exam.
 
-> Answer:
+> Answer: la IA puede inventar selectores y suponer datos que no existen, Lo solucione explorando el sitio real, corriendo los tests y repitiéndolos.
 
 ---
 
