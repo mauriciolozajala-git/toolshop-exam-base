@@ -17,8 +17,10 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
   reporter: [['html', { open: 'never' }], ['list']],
-  // The public Toolshop instance is shared and sometimes slow: 10 s for web-first assertions.
-  expect: { timeout: 10_000 },
+  // The public Toolshop API is shared by the whole class and sometimes answers in >10 s
+  // (cart and payment calls). Condition-based waits get more time; no fixed waits are added.
+  timeout: 60_000,
+  expect: { timeout: 20_000 },
   use: {
     // Toolshop exposes data-test attributes → getByTestId('search-query')
     testIdAttribute: 'data-test',
