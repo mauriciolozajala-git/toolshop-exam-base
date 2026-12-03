@@ -228,4 +228,4 @@ review, and how you detected or mitigated them in this exam.
 ## Final comments (optional)
 
 - The `customer` fixture cannot clean up the registered user (the API only allows admins to delete users). With more time I would add an admin cleanup or reuse a pool of users.
-- With more time: TC03 (search with no results) and TC04 (change quantity in the cart), and an API setup that fills the cart before TC02.
+
